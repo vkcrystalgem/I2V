@@ -42,6 +42,29 @@ python -m src.i2v.cli `
   --output .\outputs\sample.mp4
 ```
 
+## Run on a GPU machine
+
+If you move this repo to a CUDA machine, use the included runner:
+
+```powershell
+.\scripts\run_gpu_dancing.ps1
+```
+
+Example with the current source image:
+
+```powershell
+.\scripts\run_gpu_dancing.ps1 `
+  -Image .\data\model.png `
+  -Output .\outputs\model_dancing_gpu.mp4 `
+  -Model svd-xt
+```
+
+The script:
+
+- Fails fast if CUDA is not available
+- Stores Hugging Face cache inside the repo
+- Uses a GPU-friendly default configuration for a dancing motion clip
+
 ## Notes on hardware
 
 - `svd-xt` is usually the best starting point for still-image animation.
